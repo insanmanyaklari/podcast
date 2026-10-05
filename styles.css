@@ -416,7 +416,12 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: clamp(40px, 6vw, 72px);
   width: max-content;
+  --logo-loop-width: 1px;
+  will-change: transform;
   animation: logo-scroll 28s linear infinite;
+}
+.logo-track.is-measuring {
+  animation: none;
 }
 .logo-marquee:hover .logo-track {
   animation-play-state: paused;
@@ -437,7 +442,7 @@ a { color: inherit; text-decoration: none; }
 
 @keyframes logo-scroll {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translate3d(calc(-1 * var(--logo-loop-width)), 0, 0); }
 }
 
 @media (max-width: 640px) {
